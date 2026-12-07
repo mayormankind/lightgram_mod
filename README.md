@@ -1,89 +1,52 @@
-# Getting Started with Create React App
+# Lightgram
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A social app for a believers community, built with React and Firebase. It has a home feed, a stories library, saved posts, notifications, a menu and a profile page.
 
-## Available Scripts
+## What it does
 
-In the project directory, you can run:
+- Sign in or create an account with email and password through Firebase Auth
+- Browse a home feed of posts with likes and comments
+- Write a post with text and preview a picked photo or video
+- Save posts to view later
+- Read stories in the library and open one story to read it in full
+- Check notifications and open the menu for friends and groups
+- View a profile page
 
-### `npm start`
+## Please note
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+This is an early project from 2022. Much of the content is sample data baked into the code. The feed posts, notifications and stories use hardcoded entries. The story bodies are placeholder text. The create post screen lets you type text and preview a picked photo, but it does not save the post anywhere in this version. The Games page is a placeholder header, not a working game section.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech stack
 
-### `npm test`
+- React 17 with Create React App 5
+- React Router 5
+- Firebase 9 for Auth
+- Material-UI 4
+- styled-components 5
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Project structure
 
-### `npm run build`
+- `src/App.js` - routes for sign in, sign up, home, stories, notifications, menu, profile, saved posts and single stories
+- `src/sign/` - SignIn, createAccount and NewUserForm
+- `src/Main/` - Home, Library, Menu, Notifications and Games
+- `src/Home/` - MakePost, PostCard, CommentBox, EventAnnouncer and savedPosts
+- `src/Library/` - LibraryStories, StoryStore, LibraryStory, Modal and BackColor
+- `src/Menu/` - FriendModal and GroupModal
+- `src/Profile/` - Profile
+- `src/subComponent/` - HeadNav, Header, NavBar and Posts
+- `src/json/db.json` - sample stories data
+- `src/firebase.js` - Firebase app setup
+- `public/images/` - sample images and a video used in the app
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## How to run it
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Run `npm install`.
+2. Run `npm start` to open the app at http://localhost:3000.
+3. Run `npm run build` for a production build in the `build` folder.
+4. Run `npm test` to launch the test runner.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Sign in needs a Firebase project. The config in `src/firebase.js` points at the original lightgram-mod project, so you will need that project or your own Firebase project to sign in.
 
-### `npm run eject`
+## Status
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-pcoo mp4pro
-
-const [main,sub,opacity] =[document.querySelector('.main img'),document.querySelectorAll('.sub img'),0.4];
-sub[0].style.opacity = opacity;
-sub.forEach(pic =>{
-    pic.addEventListener('click',(e)=>{
-        sub.forEach(pic=>{
-            pic.style.opacity = 1;
-        })
-        main.src = e.target.src;
-
-        main.classList.add('fade');
-
-        setTimeout(()=>main.classList.remove('fade'),500);
-        
-        e.target.style.opacity = opacity;
-    })
-})08109223699
-08058491393
+This is an early project from 2022. It is kept here as it was built.
